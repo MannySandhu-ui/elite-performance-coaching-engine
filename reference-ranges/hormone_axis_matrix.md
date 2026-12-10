@@ -42,7 +42,6 @@ Multi-marker compounding rules. Never evaluate hormone markers in isolation.
 **Action:** Medical referral mandatory. Outside coaching scope.
 
 ---
-reference-ranges/hormone_axis_matrix.md
 ## Pattern 6: High Cortisol / Low T (HPA-HPG Competition)
 **Markers:** Morning Cortisol >22 + Total T <500
 **Interpretation:** Chronic HPA axis suppressing HPG axis. Cortisol and GnRH share precursors.

@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "last_updated": "2026-12-10",
+    "status": "DRAFT - values are performance-optimal TARGETS for coaching decision-support, compiled for adult male strength/physique athletes. They are not diagnostic reference ranges. The coach must review and sign off before client use.",
+    "sex_calibration": "Male defaults. See female_overrides; any hormone marker without a female override must be read against the reporting lab's sex-specific reference range.",
+    "engine_units": "All tier values are stored in US conventional units (engine_unit). Lab values reported in SI units MUST be converted first: engine_value = si_value x si_to_engine. Never compare a raw SI value to these tiers.",
+    "tier_logic": {
+      "CRITICAL_LOW": "value < clinical_floor",
+      "SUB_OPTIMAL_LOW": "clinical_floor <= value < optimal_low",
+      "OPTIMAL": "optimal_low <= value <= optimal_high",
+      "ELEVATED_MONITOR": "optimal_high < value <= elevated_flag",
+      "ELEVATED_INTERVENTION": "value > elevated_flag",
+      "null_bound": "A null tier means no bound on that side (e.g. ApoB has no meaningful low-side flag)."
+    },
+    "precedence": "emergency_flags.md thresholds are checked first and always win. edge_cases.md context rules (lean mass, TRT, draw timing) modify interpretation of these tiers, never the reverse."
+  },
+
+  "markers": {
+    "total_testosterone": { "engine_unit": "ng/dL", "si_unit": "nmol/L", "si_to_engine": 28.84, "clinical_floor": 300, "optimal_low": 600, "optimal_high": 900, "elevated_flag": 1100, "notes": "Above 1100 without documented exogenous androgens warrants review. Draw before 10 AM, fasted." },
+    "free_testosterone": { "engine_unit": "pg/mL", "si_unit": "pmol/L", "si_to_engine": 0.2884, "clinical_floor": 50, "optimal_low": 90, "optimal_high": 200, "elevated_flag": 250, "notes": "Tiers assume equilibrium-dialysis or CALCULATED free T (Vermeulen: Total T + SHBG + albumin). Direct analog immunoassays read ~5-10x lower and are NOT comparable - record the method." },
+    "shbg": { "engine_unit": "nmol/L", "si_unit": "nmol/L", "si_to_engine": 1, "clinical_floor": 10, "optimal_low": 20, "optimal_high": 50, "elevated_flag": 70, "notes": "Required to interpret Free T (hormone_axis_matrix Pattern 1)." },
+    "estradiol_e2": { "engine_unit": "pg/mL", "si_unit": "pmol/L", "si_to_engine": 0.2724, "clinical_floor": 10, "optimal_low": 20, "optimal_high": 35, "elevated_flag": 40, "notes": "elevated_flag aligned to hormone_axis_matrix Pattern 3 (>40). Sensitive / LC-MS/MS assay preferred in men." },
+    "lh": { "engine_unit": "mIU/mL", "si_unit": "IU/L", "si_to_engine": 1, "clinical_floor": 1.0, "optimal_low": 2.5, "optimal_high": 8.0, "elevated_flag": 10.0, "notes": "LH + FSH both < 1.0 = emergency_flags HPTA row (subject to edge_cases Case 5 context)." },
+    "fsh": { "engine_unit": "mIU/mL", "si_unit": "IU/L", "si_to_engine": 1, "clinical_floor": 1.0, "optimal_low": 2.0, "optimal_high": 8.0, "elevated_flag": 12.0, "notes": "" },
+    "prolactin": { "engine_unit": "ng/mL", "si_unit": "ug/L", "si_to_engine": 1, "clinical_floor": 2, "optimal_low": 4, "optimal_high": 15, "elevated_flag": 18, "notes": "elevated_flag aligned to hormone_axis_matrix Pattern 8 (>18); >25 is an emergency_flags referral. If the lab reports mIU/L, multiply by 0.0472 to get ng/mL." },
+    "dhea_s": { "engine_unit": "ug/dL", "si_unit": "umol/L", "si_to_engine": 36.85, "clinical_floor": 100, "optimal_low": 250, "optimal_high": 450, "elevated_flag": 600, "notes": "Strongly age-dependent; tiers calibrated for men aged 25-45." },
+    "cortisol_am": { "engine_unit": "ug/dL", "si_unit": "nmol/L", "si_to_engine": 0.03625, "clinical_floor": 5, "optimal_low": 10, "optimal_high": 18, "elevated_flag": 22, "notes": "Morning draw only (7-9 AM). elevated_flag aligned to hormone_axis_matrix Pattern 6 (>22)." },
+    "igf_1": { "engine_unit": "ng/mL", "si_unit": "nmol/L", "si_to_engine": 7.649, "clinical_floor": 100, "optimal_low": 150, "optimal_high": 300, "elevated_flag": 350, "notes": "Optional. Age-dependent; read with the lab's age band." },
+
+    "apob": { "engine_unit": "mg/dL", "si_unit": "g/L", "si_to_engine": 100, "clinical_floor": null, "optimal_low": null, "optimal_high": 80, "elevated_flag": 100, "notes": "Primary atherogenic marker (preferred over LDL-C). elevated_flag aligned to supplementation_stack Step 4 (>100)." },
+    "ldl_c": { "engine_unit": "mg/dL", "si_unit": "mmol/L", "si_to_engine": 38.67, "clinical_floor": null, "optimal_low": null, "optimal_high": 100, "elevated_flag": 130, "notes": "De-emphasised; read alongside ApoB." },
+    "hdl_c": { "engine_unit": "mg/dL", "si_unit": "mmol/L", "si_to_engine": 38.67, "clinical_floor": 35, "optimal_low": 50, "optimal_high": 100, "elevated_flag": null, "notes": "" },
+    "triglycerides": { "engine_unit": "mg/dL", "si_unit": "mmol/L", "si_to_engine": 88.57, "clinical_floor": null, "optimal_low": null, "optimal_high": 100, "elevated_flag": 150, "notes": "Fasted draw (10-12 h)." },
+    "tg_hdl_ratio": { "engine_unit": "ratio (mg/dL basis)", "si_unit": "ratio (mmol/L basis)", "si_to_engine": 2.29, "clinical_floor": null, "optimal_low": null, "optimal_high": 1.5, "elevated_flag": 2.0, "notes": "DERIVED. Compute from engine-unit (mg/dL) values only. A ratio computed from mmol/L values is ~2.29x smaller and will hide insulin resistance - convert it or recompute." },
+    "lp_a": { "engine_unit": "nmol/L", "si_unit": "nmol/L", "si_to_engine": 1, "clinical_floor": null, "optimal_low": null, "optimal_high": 75, "elevated_flag": 100, "notes": "Once-in-a-lifetime genetic marker. Do NOT convert mg/dL <-> nmol/L (no valid fixed factor); if reported in mg/dL, flag >= 50 mg/dL and record the unit." },
+    "fasting_insulin": { "engine_unit": "uIU/mL", "si_unit": "pmol/L", "si_to_engine": 0.144, "clinical_floor": 2, "optimal_low": 2, "optimal_high": 6, "elevated_flag": 10, "notes": "elevated_flag aligned to coach_engine insulin-resistance rule (>10 + TG:HDL >2.0). Some labs use 6.0 as the pmol/L factor; record the lab's own conversion if stated." },
+    "fasting_glucose": { "engine_unit": "mg/dL", "si_unit": "mmol/L", "si_to_engine": 18.02, "clinical_floor": 65, "optimal_low": 75, "optimal_high": 90, "elevated_flag": 100, "notes": "" },
+    "hba1c": { "engine_unit": "%", "si_unit": "% (or fraction)", "si_to_engine": 1, "clinical_floor": 4.0, "optimal_low": 4.6, "optimal_high": 5.3, "elevated_flag": 5.7, "notes": "If the lab reports a fraction (e.g. 0.053), multiply by 100." },
+    "hs_crp": { "engine_unit": "mg/L", "si_unit": "mg/L", "si_to_engine": 1, "clinical_floor": null, "optimal_low": null, "optimal_high": 1.0, "elevated_flag": 3.0, "notes": "Hard training within 48 h can raise it transiently." },
+    "homocysteine": { "engine_unit": "umol/L", "si_unit": "umol/L", "si_to_engine": 1, "clinical_floor": null, "optimal_low": 5, "optimal_high": 9, "elevated_flag": 12, "notes": "Optional." },
+
+    "ast": { "engine_unit": "U/L", "si_unit": "U/L", "si_to_engine": 1, "clinical_floor": null, "optimal_low": null, "optimal_high": 35, "elevated_flag": 80, "notes": "Skeletal-muscle source after training - see edge_cases Case 4; read with ALT, GGT, CK." },
+    "alt": { "engine_unit": "U/L", "si_unit": "U/L", "si_to_engine": 1, "clinical_floor": null, "optimal_low": null, "optimal_high": 35, "elevated_flag": 80, "notes": "Liver-specific. elevated_flag aligned to edge_cases Case 4 (>80 hepatic signal)." },
+    "ggt": { "engine_unit": "U/L", "si_unit": "U/L", "si_to_engine": 1, "clinical_floor": null, "optimal_low": null, "optimal_high": 30, "elevated_flag": 60, "notes": "Not raised by exercise - the tie-breaker for AST/ALT." },
+    "alkaline_phosphatase": { "engine_unit": "U/L", "si_unit": "U/L", "si_to_engine": 1, "clinical_floor": 35, "optimal_low": 40, "optimal_high": 120, "elevated_flag": 150, "notes": "" },
+    "total_bilirubin": { "engine_unit": "mg/dL", "si_unit": "umol/L", "si_to_engine": 0.0585, "clinical_floor": null, "optimal_low": 0.3, "optimal_high": 1.2, "elevated_flag": 2.0, "notes": "Isolated mild elevation with normal enzymes is often benign (Gilbert's)." },
+    "albumin": { "engine_unit": "g/dL", "si_unit": "g/L", "si_to_engine": 0.1, "clinical_floor": 3.5, "optimal_low": 4.2, "optimal_high": 5.0, "elevated_flag": 5.4, "notes": "High-normal albumin with high Hct/Hgb can indicate a dehydrated draw." },
+    "ck": { "engine_unit": "U/L", "si_unit": "U/L", "si_to_engine": 1, "clinical_floor": null, "optimal_low": null, "optimal_high": 400, "elevated_flag": 1000, "notes": "Trained athletes run high; >1000 confirms muscle-source AST (edge_cases Case 4). >10,000 is an emergency_flags row. Draw >= 48-72 h after the last hard session." },
+
+    "creatinine": { "engine_unit": "mg/dL", "si_unit": "umol/L", "si_to_engine": 0.01131, "clinical_floor": null, "optimal_low": 0.8, "optimal_high": 1.3, "elevated_flag": 1.5, "notes": "Inflated by high lean mass AND creatine supplementation (see edge_cases Case 1). Confirm with cystatin C before acting." },
+    "egfr": { "engine_unit": "mL/min/1.73m2", "si_unit": "mL/min/1.73m2", "si_to_engine": 1, "clinical_floor": 60, "optimal_low": 90, "optimal_high": null, "elevated_flag": null, "notes": "Creatinine-based eGFR UNDER-estimates function in muscular / creatine-using athletes. Prefer eGFR from cystatin C (or combined creatinine-cystatin C) when available." },
+    "bun": { "engine_unit": "mg/dL", "si_unit": "mmol/L (urea)", "si_to_engine": 2.801, "clinical_floor": 7, "optimal_low": 10, "optimal_high": 20, "elevated_flag": 25, "notes": "Canadian labs report UREA in mmol/L; x 2.801 gives BUN in mg/dL." },
+    "cystatin_c": { "engine_unit": "mg/L", "si_unit": "mg/L", "si_to_engine": 1, "clinical_floor": null, "optimal_low": 0.6, "optimal_high": 0.95, "elevated_flag": 1.1, "notes": "Muscle-mass-independent kidney marker - the arbiter when creatinine/eGFR look off in an athlete." },
+    "uric_acid": { "engine_unit": "mg/dL", "si_unit": "umol/L", "si_to_engine": 0.01681, "clinical_floor": 2.5, "optimal_low": 3.5, "optimal_high": 5.5, "elevated_flag": 6.0, "notes": "elevated_flag aligned to nutritional_correction Step 4 (>6.0)." },
+    "sodium": { "engine_unit": "mEq/L", "si_unit": "mmol/L", "si_to_engine": 1, "clinical_floor": 133, "optimal_low": 138, "optimal_high": 143, "elevated_flag": 146, "notes": "<125 is an emergency_flags row." },
+    "potassium": { "engine_unit": "mEq/L", "si_unit": "mmol/L", "si_to_engine": 1, "clinical_floor": 3.4, "optimal_low": 3.8, "optimal_high": 4.8, "elevated_flag": 5.2, "notes": "<3.0 or >6.0 is an emergency_flags row. Haemolysed samples read falsely high." },
+
+    "tsh": { "engine_unit": "uIU/mL", "si_unit": "mIU/L", "si_to_engine": 1, "clinical_floor": 0.4, "optimal_low": 0.5, "optimal_high": 2.5, "elevated_flag": 4.0, "notes": "" },
+    "free_t3": { "engine_unit": "pg/mL", "si_unit": "pmol/L", "si_to_engine": 0.651, "clinical_floor": 2.5, "optimal_low": 3.2, "optimal_high": 4.2, "elevated_flag": 4.5, "notes": "Aligned to edge_cases Case 6: < 3.2 sub-optimal, < 2.5 referral. Skills that use 3.0 as a trigger treat 3.0-3.2 as 'sub-optimal, monitor'." },
+    "free_t4": { "engine_unit": "ng/dL", "si_unit": "pmol/L", "si_to_engine": 0.0777, "clinical_floor": 0.8, "optimal_low": 1.1, "optimal_high": 1.6, "elevated_flag": 1.8, "notes": "" },
+
+    "ferritin": { "engine_unit": "ng/mL", "si_unit": "ug/L", "si_to_engine": 1, "clinical_floor": 30, "optimal_low": 40, "optimal_high": 150, "elevated_flag": 300, "notes": "<12 is an emergency_flags row. Ferritin is an acute-phase reactant - read with hs-CRP." },
+    "hemoglobin": { "engine_unit": "g/dL", "si_unit": "g/L", "si_to_engine": 0.1, "clinical_floor": 13.0, "optimal_low": 14.0, "optimal_high": 16.5, "elevated_flag": 17.5, "notes": ">18.5 is an emergency_flags row. Canadian labs report g/L (e.g. 165 = 16.5 g/dL) - a raw SI value WILL false-trigger the emergency row." },
+    "hematocrit": { "engine_unit": "%", "si_unit": "L/L", "si_to_engine": 100, "clinical_floor": 39, "optimal_low": 42, "optimal_high": 48, "elevated_flag": 52, "notes": ">54% (M) is an emergency_flags row. A dehydrated draw can add 2-4 points (edge_cases Case 2); confirm on a hydrated fasted draw." },
+    "rbc": { "engine_unit": "million/uL", "si_unit": "x10^12/L", "si_to_engine": 1, "clinical_floor": 4.2, "optimal_low": 4.5, "optimal_high": 5.6, "elevated_flag": 6.0, "notes": "" },
+    "wbc": { "engine_unit": "thousand/uL", "si_unit": "x10^9/L", "si_to_engine": 1, "clinical_floor": 3.0, "optimal_low": 4.5, "optimal_high": 8.0, "elevated_flag": 11.0, "notes": "Persistently low-normal WBC/neutrophils in a lean, high-volume athlete is often benign but should be trended." },
+    "neutrophils": { "engine_unit": "thousand/uL", "si_unit": "x10^9/L", "si_to_engine": 1, "clinical_floor": 1.0, "optimal_low": 2.0, "optimal_high": 6.0, "elevated_flag": 7.5, "notes": "" },
+    "platelets": { "engine_unit": "thousand/uL", "si_unit": "x10^9/L", "si_to_engine": 1, "clinical_floor": 140, "optimal_low": 150, "optimal_high": 350, "elevated_flag": 400, "notes": "" },
+    "vitamin_d3_25oh": { "engine_unit": "ng/mL", "si_unit": "nmol/L", "si_to_engine": 0.4006, "clinical_floor": 20, "optimal_low": 40, "optimal_high": 70, "elevated_flag": 100, "notes": "Canadian labs report nmol/L (e.g. 235 nmol/L = 94 ng/mL). >100 ng/mL: reduce dose and check calcium." },
+    "calcium_total": { "engine_unit": "mg/dL", "si_unit": "mmol/L", "si_to_engine": 4.008, "clinical_floor": 8.5, "optimal_low": 9.0, "optimal_high": 10.0, "elevated_flag": 10.5, "notes": "Mandatory companion to vitamin D > 70 ng/mL - hypercalcemia is the toxicity signal. Correct for albumin if albumin is abnormal." },
+    "vitamin_b12": { "engine_unit": "pg/mL", "si_unit": "pmol/L", "si_to_engine": 1.355, "clinical_floor": 250, "optimal_low": 500, "optimal_high": 1000, "elevated_flag": 1500, "notes": "" },
+    "magnesium_rbc": { "engine_unit": "mg/dL", "si_unit": "mmol/L", "si_to_engine": 2.431, "clinical_floor": 4.2, "optimal_low": 4.8, "optimal_high": 6.5, "elevated_flag": 7.0, "notes": "optimal_low aligned to supplement_interaction_map Magnesium indication (<4.8). RBC Mg is often unavailable in Canada - use magnesium_serum and note the limitation." },
+    "magnesium_serum": { "engine_unit": "mg/dL", "si_unit": "mmol/L", "si_to_engine": 2.431, "clinical_floor": 1.7, "optimal_low": 2.0, "optimal_high": 2.5, "elevated_flag": 2.6, "notes": "Fallback when RBC Mg is unavailable; insensitive to tissue depletion." },
+    "zinc": { "engine_unit": "ug/dL", "si_unit": "umol/L", "si_to_engine": 6.54, "clinical_floor": 60, "optimal_low": 80, "optimal_high": 120, "elevated_flag": 150, "notes": "Supplementation_stack triggers at <70. Pair with copper whenever zinc is supplemented." },
+    "copper": { "engine_unit": "ug/dL", "si_unit": "umol/L", "si_to_engine": 6.355, "clinical_floor": 70, "optimal_low": 80, "optimal_high": 140, "elevated_flag": 155, "notes": "Required whenever zinc >= 50 mg/day is in the stack (supplement_interaction_map Zinc_vs_Copper)." }
+  },
+
+  "female_overrides": {
+    "total_testosterone": { "clinical_floor": 15, "optimal_low": 25, "optimal_high": 60, "elevated_flag": 80 },
+    "hemoglobin": { "clinical_floor": 12.0, "optimal_low": 12.5, "optimal_high": 15.0, "elevated_flag": 16.0 },
+    "hematocrit": { "clinical_floor": 36, "optimal_low": 38, "optimal_high": 44, "elevated_flag": 46 },
+    "ferritin": { "clinical_floor": 30, "optimal_low": 40, "optimal_high": 120, "elevated_flag": 200 },
+    "estradiol_e2": { "note": "Cycle-phase dependent - use the lab's phase-specific range; record cycle day." },
+    "lh": { "note": "Cycle-phase dependent - use the lab's phase-specific range." },
+    "fsh": { "note": "Cycle-phase dependent - use the lab's phase-specific range." }
+  }
+}
