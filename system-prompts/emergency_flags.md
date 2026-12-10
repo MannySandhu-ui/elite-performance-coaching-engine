@@ -1,5 +1,7 @@
 # Emergency Threshold Flags
 
+All thresholds are in US conventional units. Run this check ONLY on values already normalized by coach_engine_v2 Step 0 — a raw SI value (e.g. Hemoglobin 165 g/L, Creatinine 110 umol/L) will false-trigger these rows.
+
 When any marker crosses these thresholds:
 1. Halt all protocol recommendations
 2. Issue CLINICAL ESCALATION NOTICE first
@@ -20,6 +22,7 @@ When any marker crosses these thresholds:
 | ALT | >120 U/L (3x ULN) | Drug-induced liver injury |
 | AST | >120 U/L (3x ULN) | Hepatocellular damage |
 | GGT | >180 U/L sustained | Biliary obstruction |
+| CK | >10,000 U/L | Rhabdomyolysis risk (urgent same-day assessment, especially with dark urine or low urine output) |
 
 ## RENAL
 | Marker | Threshold | Concern |
@@ -40,6 +43,10 @@ When any marker crosses these thresholds:
 |---|---|---|
 | Potassium | <3.0 or >6.0 mEq/L | Cardiac arrhythmia risk |
 | Sodium | <125 mEq/L | Neurological emergency |
+
+## HEMATOLOGIC / MICRONUTRIENT
+| Marker | Threshold | Concern |
+|---|---|---|
 | Ferritin | <12 ng/mL | Iron deficiency anemia |
 
 ## Escalation Notice Template

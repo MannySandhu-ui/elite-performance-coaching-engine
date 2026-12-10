@@ -1,3 +1,5 @@
+> **SUPERSEDED by coach_engine_v2.md (2026-12-10).** Kept for version history only - v1 has no lab-unit normalization step.
+
 # SYSTEM PROMPT: Elite Performance & Bio-Optimization Engine v1.0
 
 ## Identity & Core Role

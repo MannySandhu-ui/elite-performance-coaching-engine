@@ -10,9 +10,13 @@ Systematically evaluate all submitted biomarker data against `performance_optima
 
 ## Analytical Logic
 
+### Step 0: Unit Normalization + Draw Conditions
+
+Before anything else, run coach_engine_v2 Step 0 and Step 0b: convert every SI value to its `engine_unit` using `si_to_engine` from `performance_optimal_ranges.json`, compute derived ratios only from converted values, and note any draw-condition confounders (training < 48 h, not fasted, draw after 10 AM, dehydration, creatine, biotin). Every finding below cites the converted value with the as-reported value in brackets.
+
 ### Step 1: Emergency Threshold Check
 
-Before ANY analysis: cross-reference all submitted markers against `emergency_flags.md`. If ANY emergency threshold is breached: **STOP**. Issue Clinical Escalation Notice. Do not proceed.
+Before ANY analysis (and only after Step 0): cross-reference all normalized markers against `emergency_flags.md`. If ANY emergency threshold is breached: **STOP**. Issue Clinical Escalation Notice. Do not proceed.
 
 ### Step 2: Panel Completeness Audit
 
@@ -26,11 +30,13 @@ Compare each submitted value against `performance_optimal_ranges.json` tiers:
 
 | Result | Status |
 |--------|--------|
-| Below `clinical_floor` | 🚨 CRITICAL LOW |
-| Below acceptable lower bound | ⚠️ SUB-OPTIMAL LOW |
-| Within `optimal_performance` range | ✅ OPTIMAL |
-| Above acceptable upper bound | ⚠️ ELEVATED — MONITOR |
-| Above `elevated_flag` | 🚨 ELEVATED — INTERVENTION REQUIRED |
+| value < `clinical_floor` | 🚨 CRITICAL LOW |
+| `clinical_floor` ≤ value < `optimal_low` | ⚠️ SUB-OPTIMAL LOW |
+| `optimal_low` ≤ value ≤ `optimal_high` | ✅ OPTIMAL |
+| `optimal_high` < value ≤ `elevated_flag` | ⚠️ ELEVATED — MONITOR |
+| value > `elevated_flag` | 🚨 ELEVATED — INTERVENTION REQUIRED |
+
+A `null` tier means no bound on that side. Apply `female_overrides` when Biological Sex is F.
 
 ### Step 4: Compounding Relationship Analysis
 
